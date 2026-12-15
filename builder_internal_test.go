@@ -161,7 +161,7 @@ func TestBuildOptions(t *testing.T) {
 	require.Equal(t, logger, w.logger.inner)
 	require.Equal(t, customErrorCounter, w.errorCounter)
 	require.Equal(t, opts, w.defaultOpts)
-	require.True(t, strings.Contains(runtime.FuncForPC(reflect.ValueOf(w.customDelete).Pointer()).Name(), "github.com/luno/workflow.TestBuildOptions.WithCustomDelete"))
+	require.True(t, strings.Contains(runtime.FuncForPC(reflect.ValueOf(w.customDelete).Pointer()).Name(), "github.com/luno/workflow.WithCustomDelete"))
 	object, err := w.customDelete(&Record{
 		Object: []byte(`"hello world"`),
 	})
